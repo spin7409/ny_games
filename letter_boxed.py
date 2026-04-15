@@ -8,7 +8,9 @@ import re
 def readFile2List(file):
     with open(file) as f:
         lines = f.read().splitlines()
-    return lines
+    # all item to lowercase
+    lower_lines = [item.lower() for item in lines]
+    return lower_lines
 
 
 def deleteUnusedLetter(vocab, out_of_alphabet):
@@ -174,14 +176,13 @@ if __name__ == '__main__':
     
     vocab = readFile2List(args.vocab_name)
     print("vocabulary  has %d string" % len(vocab))
-    #print(vocab)
 
     print("find match words...  ", end='')
-    vocab = deleteUnusedLetter(vocab, args.letter_groupe.replace(',',""))
+    vocab = deleteUnusedLetter(vocab, args.letter_groupe.replace(',',"").lower())
     print("match words is %d" % len(vocab))
 
     print("delete neighbor words...  ", end='')
-    vocab = deleteNeighbor(vocab, args.letter_groupe)
+    vocab = deleteNeighbor(vocab, args.letter_groupe.lower())
     print("rest is %d words" % len(vocab))
     
     findChainWords2(vocab, args.letter_count)
