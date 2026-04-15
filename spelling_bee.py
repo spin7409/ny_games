@@ -18,46 +18,33 @@ def findMostLetterWords(vocab, most_letter):
     for v in vocab:
         res = re.search(s, v)
         if res:
-            #print(res.group())
             lst.append(res.group())
     return lst
 
 
 def findOtherLetterWords(vocab, groupe):
     s = "\\b([" + groupe + "]*)\\b"
-    #print(s)
 
     lst = []
     for v in vocab:
-        #print(v)
         res = re.match(s, v)
-        #print(res)
+
         if res.group():
-            #print(v)
             lst.append(v)
             #continue
-        #print(v)
-        #lst.append(v)
-    #print(lst)
+        
     return lst
 
 
 def removeNotLetter(vocab):
     s = "((.*)[-_'](.*))"
-    #print(s)
 
     lst = []
     for v in vocab:
-        #print(v)
         res = re.match(s, v)
-        #print(res)
         if res:
-            #print(v)
-            #lst.append(v)
             continue
-        #print(v)
         lst.append(v)
-    #print(lst)
     return lst
 
 
@@ -84,22 +71,18 @@ if __name__ == '__main__':
     print("find most letter words...  ", end='')
     vocab = findMostLetterWords(vocab, args.most_letter)
     print("match words is %d" % len(vocab))
-    #print(vocab)
 
     print("find other letter words...  ", end='')
     vocab = findOtherLetterWords(vocab, args.letter_groupe + args.most_letter)
     print("rest is %d words" % len(vocab))
-    #print(vocab)
     
     print("remove not letter words...  ", end='')
     vocab = removeNotLetter(vocab)
     print("rest is %d words" % len(vocab))
-    #print(vocab)
-    #findChainWords2(vocab, args.letter_count)
 
     print("list of words...  ", end='\r\n\r\n')
     vocab = sortList(vocab)
-    #print(vocab)
+
     i = 0
     for v in vocab:
         print("%-15s" % v, end = " ")
