@@ -16,6 +16,7 @@ def findMostLetterWords(vocab, most_letter):
     lst = []
 
     for v in vocab:
+        v = v.lower()
         res = re.search(s, v)
         if res:
             lst.append(res.group())
@@ -27,6 +28,7 @@ def findOtherLetterWords(vocab, groupe):
 
     lst = []
     for v in vocab:
+        v = v.lower()
         res = re.match(s, v)
 
         if res.group():
@@ -69,11 +71,11 @@ if __name__ == '__main__':
     print("vocabulary  has %d string" % len(vocab))
 
     print("find most letter words...  ", end='')
-    vocab = findMostLetterWords(vocab, args.most_letter)
+    vocab = findMostLetterWords(vocab, args.most_letter.lower())
     print("match words is %d" % len(vocab))
 
     print("find other letter words...  ", end='')
-    vocab = findOtherLetterWords(vocab, args.letter_groupe + args.most_letter)
+    vocab = findOtherLetterWords(vocab, args.letter_groupe.lower() + args.most_letter.lower())
     print("rest is %d words" % len(vocab))
     
     print("remove not letter words...  ", end='')
